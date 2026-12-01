@@ -101,7 +101,8 @@ namespace Olive.Microservices.Hub
 
         public async Task GetAndSaveFeaturesJson()
         {
-            var url = GetAbsoluteImplementationUrl("olive/features", true).AsUri();
+            // Trailing slash matches board feature URLs; some services (e.g. Training) 301 the no-slash URL and leave S3 stale if the redirect fails.
+            var url = GetAbsoluteImplementationUrl("olive/features/", withApi: false).AsUri();
 
             try
             {
@@ -111,6 +112,7 @@ namespace Olive.Microservices.Hub
             catch (Exception ex)
             {
                 Log.For(typeof(Service)).Warning(ex, url + " failed. The features of " + Name + " are not refreshed.");
+                throw;
             }
         }
 

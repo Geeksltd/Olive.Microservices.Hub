@@ -31,7 +31,7 @@ namespace Olive.Microservices.Hub
                     catch (Exception e)
                     {
                         Log.For(typeof(Feature)).Error(e);
-                        errors.Add(e.ToString());
+                        errors.Add(service.Name + ": " + e.Message);
                     }
                     finally
                     {
