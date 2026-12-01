@@ -111,8 +111,9 @@ namespace Olive.Microservices.Hub
             }
             catch (Exception ex)
             {
-                Log.For(typeof(Service)).Warning(ex, url + " failed. The features of " + Name + " are not refreshed.");
-                throw;
+                Log.For(typeof(Service)).Error(
+                    ex,
+                    $"Failed to refresh features for {Name} from {url}. Write path: {FeaturesJsonPath()}, BaseUrl: {BaseUrl}, HasApiBackend: {HasApiBackend}. Existing S3 snapshot is unchanged.");
             }
         }
 
